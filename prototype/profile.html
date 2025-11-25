@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(to bottom, #f0f7ff 0%, #ffffff 100%);
+        }
+        .profile-header {
+            background: linear-gradient(135deg, #87CEEB 0%, #5B9BD5 100%);
+        }
+        .setting-card {
+            transition: all 0.3s ease;
+        }
+        .setting-card:hover {
+            transform: translateX(5px);
+            background: #f8f9ff;
+        }
+        .avatar-ring {
+            background: linear-gradient(135deg, #87CEEB 0%, #5B9BD5 100%);
+            padding: 4px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="pb-20">
+    <!-- 个人信息头部（包含状态栏） -->
+    <div class="profile-header text-white">
+        <!-- 状态栏 -->
+        <div class="px-4 pt-12 pb-2">
+            <div class="flex justify-between items-center text-xs">
+                <span>9:41</span>
+                <span><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-full"></i></span>
+            </div>
+        </div>
+
+        <!-- 用户信息 -->
+        <div class="px-6 pt-4 pb-8">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h2 class="text-2xl font-bold mb-1">时尚达人</h2>
+                <p class="text-white text-opacity-90 text-sm">让每一天都穿得精彩</p>
+            </div>
+            <button class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="grid grid-cols-3 gap-3">
+            <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl p-4 text-center">
+                <p class="text-2xl font-bold mb-1">28</p>
+                <p class="text-xs text-white text-opacity-80">穿搭记录</p>
+            </div>
+            <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl p-4 text-center">
+                <p class="text-2xl font-bold mb-1">15</p>
+                <p class="text-xs text-white text-opacity-80">收藏搭配</p>
+            </div>
+            <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl p-4 text-center">
+                <p class="text-2xl font-bold mb-1">42</p>
+                <p class="text-xs text-white text-opacity-80">使用天数</p>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div class="px-6 -mt-4">
+        <!-- 个人设置卡片 -->
+        <div class="bg-white rounded-3xl shadow-xl p-6 mb-5">
+            <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                <i class="fas fa-user-cog" style="color: #5B9BD5;"></i>
+                个人信息
+            </h3>
+
+            <!-- 城市 -->
+            <div class="setting-card flex items-center justify-between py-4 border-b border-gray-100 cursor-pointer" onclick="editCity()">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background-color: #E6F3FF;">
+                        <i class="fas fa-map-marker-alt" style="color: #5B9BD5;"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">所在城市</p>
+                        <p class="font-semibold text-gray-800" id="cityName">北京</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+            </div>
+
+            <!-- 性别 -->
+            <div class="setting-card flex items-center justify-between py-4 border-b border-gray-100 cursor-pointer">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-mars text-blue-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">性别</p>
+                        <p class="font-semibold text-gray-800">男生</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+            </div>
+
+            <!-- 个人描述 -->
+            <div class="setting-card flex items-center justify-between py-4 cursor-pointer">
+                <div class="flex items-center gap-3 flex-1">
+                    <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-user-edit text-green-600"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm text-gray-500 mb-1">个人描述</p>
+                        <p class="text-sm text-gray-800 leading-relaxed">身高175cm，偏瘦，喜欢运动休闲风格和日系穿搭</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400 ml-2"></i>
+            </div>
+        </div>
+
+        <!-- 功能菜单 -->
+        <div class="bg-white rounded-3xl shadow-xl p-6 mb-5">
+            <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                <i class="fas fa-th-large" style="color: #5B9BD5;"></i>
+                功能菜单
+            </h3>
+
+            <div class="space-y-1">
+                <div class="setting-card flex items-center justify-between py-4 cursor-pointer rounded-xl px-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-pink-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-heart text-pink-600"></i>
+                        </div>
+                        <p class="font-semibold text-gray-800">我的收藏</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm text-gray-400">15 个搭配</span>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </div>
+                </div>
+
+                <div class="setting-card flex items-center justify-between py-4 cursor-pointer rounded-xl px-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-yellow-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-history text-yellow-600"></i>
+                        </div>
+                        <p class="font-semibold text-gray-800">穿搭历史</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm text-gray-400">28 条记录</span>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </div>
+                </div>
+
+                <div class="setting-card flex items-center justify-between py-4 cursor-pointer rounded-xl px-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-palette text-indigo-600"></i>
+                        </div>
+                        <p class="font-semibold text-gray-800">风格偏好</p>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+
+                <div class="setting-card flex items-center justify-between py-4 cursor-pointer rounded-xl px-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-bell text-orange-600"></i>
+                        </div>
+                        <p class="font-semibold text-gray-800">提醒设置</p>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 其他设置 -->
+        <div class="bg-white rounded-3xl shadow-xl p-6 mb-5">
+            <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                <i class="fas fa-sliders-h" style="color: #5B9BD5;"></i>
+                其他设置
+            </h3>
+
+            <div class="space-y-1">
+                <div class="setting-card flex items-center justify-between py-4 cursor-pointer rounded-xl px-3">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-shield-alt text-gray-600 w-5"></i>
+                        <p class="font-medium text-gray-800">隐私政策</p>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+
+                <div class="setting-card flex items-center justify-between py-4 cursor-pointer rounded-xl px-3">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-info-circle text-gray-600 w-5"></i>
+                        <p class="font-medium text-gray-800">关于我们</p>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+
+                <div class="setting-card flex items-center justify-between py-4 cursor-pointer rounded-xl px-3">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-comment-dots text-gray-600 w-5"></i>
+                        <p class="font-medium text-gray-800">意见反馈</p>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 版本信息 -->
+        <div class="text-center py-6">
+            <p class="text-gray-400 text-sm">天气 OOTD v1.0.0</p>
+            <p class="text-gray-400 text-xs mt-1">让每一天都穿得精彩</p>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-6 pt-3 pb-6 shadow-lg">
+        <div class="flex justify-around items-center">
+            <button class="flex flex-col items-center gap-1 text-gray-400" onclick="window.location.href='ootd.html'">
+                <i class="fas fa-tshirt text-2xl"></i>
+                <span class="text-xs font-medium">OOTD</span>
+            </button>
+            <button class="flex flex-col items-center gap-1" style="color: #5B9BD5;">
+                <i class="fas fa-user text-2xl"></i>
+                <span class="text-xs font-medium">我的</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 编辑城市
+        function editCity() {
+            const currentCity = document.getElementById('cityName').textContent;
+            const newCity = prompt('请输入城市名称：', currentCity);
+            if (newCity && newCity.trim()) {
+                document.getElementById('cityName').textContent = newCity.trim();
+            }
+        }
+    </script>
+</body>
+</html>
+

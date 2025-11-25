@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 穿搭建议</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(to bottom, #f0f7ff 0%, #ffffff 100%);
+        }
+        .popup-overlay {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        .popup-content {
+            animation: slideUp 0.3s ease-out;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+        .carousel {
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+        .carousel-item {
+            scroll-snap-align: center;
+        }
+        .carousel-indicator {
+            transition: all 0.3s ease;
+        }
+        .carousel-indicator.active {
+            background: #5B9BD5;
+            width: 24px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 状态栏 -->
+    <div class="bg-white px-4 pt-12 pb-2">
+        <div class="flex justify-between items-center text-xs text-gray-600">
+            <span>9:41</span>
+            <span><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-full"></i></span>
+        </div>
+    </div>
+
+    <!-- 背景页面 (模糊) -->
+    <div class="px-6 pt-4 opacity-50 blur-sm">
+        <h1 class="text-2xl font-bold text-gray-800 mb-6">OOTD</h1>
+        <div class="bg-white rounded-3xl p-6 shadow-xl">
+            <p class="text-gray-400">背景内容...</p>
+        </div>
+    </div>
+
+    <!-- Popup 弹窗 -->
+    <div class="popup-overlay fixed inset-0 z-50 flex items-end">
+        <div class="popup-content w-full bg-white rounded-t-3xl shadow-2xl max-h-[85vh] overflow-y-auto">
+            <!-- 拖动条 -->
+            <div class="flex justify-center pt-4 pb-2">
+                <div class="w-12 h-1.5 bg-gray-300 rounded-full"></div>
+            </div>
+
+            <div class="px-6 pb-8">
+                <!-- 标题 -->
+                <div class="flex items-center justify-between mb-6 pt-2">
+                    <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                        <i class="fas fa-sparkles" style="color: #5B9BD5;"></i>
+                        AI 穿搭建议
+                    </h2>
+                    <button class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition">
+                        <i class="fas fa-times text-gray-600"></i>
+                    </button>
+                </div>
+
+                <!-- 风格标签 -->
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="px-4 py-2 text-white rounded-full text-sm font-medium" style="background: linear-gradient(135deg, #87CEEB 0%, #5B9BD5 100%);">
+                        <i class="fas fa-running mr-1"></i>
+                        运动休闲风
+                    </div>
+                    <div class="px-4 py-2 bg-blue-100 text-blue-600 rounded-full text-sm font-medium">
+                        <i class="fas fa-sun mr-1"></i>
+                        25°C 晴朗
+                    </div>
+                </div>
+
+                <!-- AI 建议文字 -->
+                <div class="bg-gradient-to-br from-sky-50 to-blue-50 rounded-2xl p-5 mb-6 border border-sky-100">
+                    <div class="flex items-start gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #87CEEB 0%, #5B9BD5 100%);">
+                            <i class="fas fa-robot text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold text-gray-800 mb-2">AI 造型师建议</p>
+                            <p class="text-gray-700 text-sm leading-relaxed">
+                                今天北京天气晴朗，温度适中（25°C），非常适合运动休闲风格的穿搭。建议选择：
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 ml-13">
+                        <div class="flex items-start gap-2">
+                            <i class="fas fa-check-circle mt-1" style="color: #5B9BD5;"></i>
+                            <p class="text-gray-700 text-sm"><span class="font-semibold">上装：</span>浅色运动卫衣或短袖T恤，透气舒适</p>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="fas fa-check-circle mt-1" style="color: #5B9BD5;"></i>
+                            <p class="text-gray-700 text-sm"><span class="font-semibold">下装：</span>运动长裤或束脚裤，方便活动</p>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="fas fa-check-circle mt-1" style="color: #5B9BD5;"></i>
+                            <p class="text-gray-700 text-sm"><span class="font-semibold">鞋履：</span>白色运动鞋，经典百搭</p>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="fas fa-check-circle mt-1" style="color: #5B9BD5;"></i>
+                            <p class="text-gray-700 text-sm"><span class="font-semibold">配饰：</span>棒球帽和运动腰包，增添时尚感</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-sky-200">
+                        <p class="text-xs text-gray-500 flex items-center gap-1">
+                            <i class="fas fa-lightbulb text-yellow-500"></i>
+                            紫外线较强，建议做好防晒措施
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 图片轮播 -->
+                <div class="mb-4">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
+                        <i class="fas fa-images" style="color: #5B9BD5;"></i>
+                        穿搭参考
+                    </h3>
+                    
+                    <div class="carousel flex gap-4 overflow-x-auto pb-4">
+                        <div class="carousel-item flex-shrink-0 w-full">
+                            <div class="relative rounded-2xl overflow-hidden shadow-lg">
+                                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&h=1000&fit=crop" 
+                                     alt="运动休闲穿搭1" 
+                                     class="w-full h-96 object-cover">
+                                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                    <p class="text-white font-semibold">灰色卫衣 + 黑色运动裤</p>
+                                    <p class="text-white text-sm opacity-90">经典配色，简约大方</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="carousel-item flex-shrink-0 w-full">
+                            <div class="relative rounded-2xl overflow-hidden shadow-lg">
+                                <img src="https://images.unsplash.com/photo-1490367532201-b9bc1dc483f6?w=800&h=1000&fit=crop" 
+                                     alt="运动休闲穿搭2" 
+                                     class="w-full h-96 object-cover">
+                                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                    <p class="text-white font-semibold">白色T恤 + 牛仔裤</p>
+                                    <p class="text-white text-sm opacity-90">清爽休闲，活力满满</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="carousel-item flex-shrink-0 w-full">
+                            <div class="relative rounded-2xl overflow-hidden shadow-lg">
+                                <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?w=800&h=1000&fit=crop" 
+                                     alt="运动休闲穿搭3" 
+                                     class="w-full h-96 object-cover">
+                                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                    <p class="text-white font-semibold">运动夹克 + 束脚裤</p>
+                                    <p class="text-white text-sm opacity-90">时尚运动，潮流十足</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 轮播指示器 -->
+                    <div class="flex justify-center gap-2 mt-3">
+                        <div class="carousel-indicator active h-2 bg-gray-300 rounded-full"></div>
+                        <div class="carousel-indicator h-2 w-2 bg-gray-300 rounded-full"></div>
+                        <div class="carousel-indicator h-2 w-2 bg-gray-300 rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="grid grid-cols-2 gap-3 mt-6">
+                    <button class="py-4 bg-gray-100 text-gray-700 font-semibold rounded-2xl hover:bg-gray-200 transition flex items-center justify-center gap-2">
+                        <i class="fas fa-redo"></i>
+                        <span>重新生成</span>
+                    </button>
+                    <button class="py-4 text-white font-semibold rounded-2xl hover:shadow-lg transition flex items-center justify-center gap-2" style="background: linear-gradient(135deg, #87CEEB 0%, #5B9BD5 100%);">
+                        <i class="fas fa-heart"></i>
+                        <span>收藏搭配</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 轮播图滚动指示器
+        const carousel = document.querySelector('.carousel');
+        const indicators = document.querySelectorAll('.carousel-indicator');
+        
+        carousel.addEventListener('scroll', () => {
+            const scrollLeft = carousel.scrollLeft;
+            const itemWidth = carousel.querySelector('.carousel-item').offsetWidth;
+            const activeIndex = Math.round(scrollLeft / itemWidth);
+            
+            indicators.forEach((indicator, index) => {
+                if (index === activeIndex) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

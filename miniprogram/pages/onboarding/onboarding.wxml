@@ -1,0 +1,85 @@
+<!-- onboarding.wxml -->
+<view class="page gradient-bg">
+  <scroll-view class="scroll-container" scroll-y>
+    <view class="content">
+    <!-- Logo 和标题 -->
+    <view class="logo-card">
+      <view class="logo-circle">
+        <text class="logo-icon">🌤️</text>
+      </view>
+      <text class="title">欢迎使用</text>
+      <text class="subtitle">让我们先了解一下您</text>
+    </view>
+
+    <!-- 表单卡片 -->
+    <view class="form-card">
+      <!-- 城市 -->
+      <view class="form-group">
+        <view class="form-label">
+          <text class="label-icon">📍</text>
+          <text>您所在的城市</text>
+        </view>
+        <view class="input-wrapper">
+          <input
+            class="input-field"
+            placeholder="请输入城市名称"
+            value="{{city}}"
+            bindinput="onCityInput"
+          />
+          <text class="search-icon">🔍</text>
+        </view>
+      </view>
+
+      <!-- 性别 -->
+      <view class="form-group">
+        <view class="form-label">
+          <text class="label-icon">⚧️</text>
+          <text>您的性别</text>
+        </view>
+        <view class="gender-grid">
+          <view
+            class="gender-card {{gender === '男生' ? 'selected' : ''}}"
+            data-gender="男生"
+            bindtap="onGenderSelect"
+          >
+            <text class="gender-icon">👨</text>
+            <text class="gender-text">男生</text>
+          </view>
+          <view
+            class="gender-card {{gender === '女生' ? 'selected' : ''}}"
+            data-gender="女生"
+            bindtap="onGenderSelect"
+          >
+            <text class="gender-icon">👩</text>
+            <text class="gender-text">女生</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 个人描述 -->
+      <view class="form-group">
+        <view class="form-label">
+          <text class="label-icon">📝</text>
+          <text>个人描述</text>
+          <text class="label-hint">(选填)</text>
+        </view>
+        <textarea
+          class="textarea"
+          placeholder="告诉我们您的穿衣偏好、身材特点等信息，帮助 AI 为您推荐更合适的穿搭..."
+          value="{{description}}"
+          bindinput="onDescriptionInput"
+        ></textarea>
+        <text class="helper-text">例如：身高175cm，偏瘦，喜欢休闲风格</text>
+      </view>
+    </view>
+
+    <!-- 按钮 -->
+    <button class="primary-btn" bindtap="handleStart">
+      <text>开始使用</text>
+      <text class="arrow">→</text>
+    </button>
+      <button class="skip-btn" bindtap="handleSkip">稍后设置</button>
+    </view>
+  </scroll-view>
+</view>
+

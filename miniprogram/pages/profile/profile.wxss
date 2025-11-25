@@ -1,0 +1,264 @@
+/**profile.wxss**/
+page {
+  background: #ffffff;
+}
+
+.page {
+  min-height: 100vh;
+  background: #ffffff;
+  padding-bottom: 120rpx;
+}
+
+/* 个人信息头部 */
+.profile-header {
+  background: linear-gradient(135deg, #87CEEB 0%, #5B9BD5 100%);
+  padding: 48rpx 32rpx;
+  color: #ffffff;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-content {
+  margin-bottom: 32rpx;
+}
+
+.user-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.username {
+  font-size: 44rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.user-desc {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+/* 统计卡片 */
+.stats-grid {
+  display: flex;
+  gap: 24rpx;
+}
+
+.stat-item {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(10rpx);
+}
+
+.stat-number {
+  font-size: 44rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  opacity: 0.8;
+}
+
+/* 主内容区 */
+.content {
+  padding: 0 32rpx 40rpx;
+  margin-top: -20rpx;
+}
+
+/* 个人信息卡片 */
+.info-card {
+  background: #f7f8fa;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+}
+
+.card-header {
+  margin-bottom: 24rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1f2937;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #e5e7eb;
+}
+
+.info-item.last {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.info-left {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  flex: 1;
+}
+
+.info-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+}
+
+.info-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-label {
+  font-size: 24rpx;
+  color: #6b7280;
+  margin-bottom: 4rpx;
+}
+
+.info-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.arrow {
+  font-size: 40rpx;
+  color: #9ca3af;
+}
+
+/* 功能菜单 */
+.menu-card {
+  background: #f7f8fa;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 16rpx;
+  border-bottom: 1rpx solid #e5e7eb;
+}
+
+.menu-item.last {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.menu-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+}
+
+.menu-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.menu-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.menu-count {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+/* 其他设置 */
+.other-card {
+  background: #f7f8fa;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+}
+
+.other-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.other-item {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 24rpx 16rpx;
+  border-bottom: 1rpx solid #e5e7eb;
+}
+
+.other-item.last {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.other-icon {
+  font-size: 32rpx;
+  width: 40rpx;
+}
+
+.other-text {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+/* 版本信息 */
+.version-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 0;
+}
+
+.version-text {
+  font-size: 24rpx;
+  color: #9ca3af;
+  margin-bottom: 8rpx;
+}
+
+.version-desc {
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+

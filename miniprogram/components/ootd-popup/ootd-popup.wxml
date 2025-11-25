@@ -1,0 +1,109 @@
+<!--components/ootd-popup/ootd-popup.wxml-->
+<view class="popup-overlay {{show ? 'show' : ''}}" bindtap="onClose" catchtouchmove="preventMove">
+  <view class="popup-content {{show ? 'show' : ''}}" catchtap="stopPropagation">
+    <!-- 拖动条 -->
+    <view class="drag-bar">
+      <view class="drag-handle"></view>
+    </view>
+
+    <view class="popup-body">
+      <!-- 标题 -->
+      <view class="popup-header">
+        <view class="popup-title">
+          <text class="title-icon">✨</text>
+          <text class="title-text">AI 穿搭建议</text>
+        </view>
+        <view class="close-btn" bindtap="onClose">
+          <text>✕</text>
+        </view>
+      </view>
+
+      <!-- 风格标签 -->
+      <view class="style-tags">
+        <view class="style-tag primary">
+          <text class="tag-icon">🏃</text>
+          <text>{{styleName}}</text>
+        </view>
+        <view class="style-tag secondary">
+          <text class="tag-icon">☀️</text>
+          <text>{{temperature}}°C {{weatherDesc}}</text>
+        </view>
+      </view>
+
+      <!-- AI 建议文字 -->
+      <view class="ai-advice">
+        <view class="advice-header">
+          <view class="ai-avatar">
+            <text>🤖</text>
+          </view>
+          <view class="advice-content">
+            <text class="advice-title">AI 造型师建议</text>
+            <text class="advice-intro">今天{{city}}天气{{weatherDesc}}，温度适中（{{temperature}}°C），非常适合{{styleName}}的穿搭。建议选择：</text>
+          </view>
+        </view>
+        
+        <view class="advice-list">
+          <view class="advice-item">
+            <text class="check-icon">✓</text>
+            <text class="advice-text"><text class="advice-label">上装：</text>{{advice.top}}</text>
+          </view>
+          <view class="advice-item">
+            <text class="check-icon">✓</text>
+            <text class="advice-text"><text class="advice-label">下装：</text>{{advice.bottom}}</text>
+          </view>
+          <view class="advice-item">
+            <text class="check-icon">✓</text>
+            <text class="advice-text"><text class="advice-label">鞋履：</text>{{advice.shoes}}</text>
+          </view>
+          <view class="advice-item">
+            <text class="check-icon">✓</text>
+            <text class="advice-text"><text class="advice-label">配饰：</text>{{advice.accessories}}</text>
+          </view>
+        </view>
+
+        <view class="advice-tip">
+          <text class="tip-icon">💡</text>
+          <text class="tip-text">紫外线较强，建议做好防晒措施</text>
+        </view>
+      </view>
+
+      <!-- 图片轮播 -->
+      <view class="carousel-section">
+        <view class="carousel-title">
+          <text class="carousel-icon">🖼️</text>
+          <text>穿搭参考</text>
+        </view>
+        
+        <scroll-view class="carousel" scroll-x="true" scroll-with-animation="true" show-scrollbar="false" bindscroll="onCarouselScroll">
+          <view class="carousel-wrapper">
+            <view class="carousel-item" wx:for="{{images}}" wx:key="index">
+              <image class="carousel-image" src="{{item.url}}" mode="aspectFill"></image>
+              <view class="carousel-overlay">
+                <text class="carousel-title-text">{{item.title}}</text>
+                <text class="carousel-desc">{{item.desc}}</text>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+
+        <!-- 轮播指示器 -->
+        <view class="carousel-indicators">
+          <view class="indicator {{currentIndex === index ? 'active' : ''}}" wx:for="{{images}}" wx:key="index" wx:for-item="item"></view>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="action-buttons">
+        <view class="action-btn secondary" bindtap="onRegenerate">
+          <text class="btn-icon">🔄</text>
+          <text>重新生成</text>
+        </view>
+        <view class="action-btn primary" bindtap="onFavorite">
+          <text class="btn-icon">❤️</text>
+          <text>收藏搭配</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+

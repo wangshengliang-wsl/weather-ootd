@@ -1,0 +1,153 @@
+<!--profile.wxml-->
+<view class="page">
+  <!-- 个人信息头部 -->
+  <view class="profile-header">
+    <!-- 用户信息 -->
+    <view class="user-info">
+      <view class="user-content">
+        <view class="user-text">
+          <text class="username">时尚达人</text>
+          <text class="user-desc">让每一天都穿得精彩</text>
+        </view>
+      </view>
+
+      <!-- 统计卡片 -->
+      <view class="stats-grid">
+        <view class="stat-item">
+          <text class="stat-number">28</text>
+          <text class="stat-label">穿搭记录</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-number">15</text>
+          <text class="stat-label">收藏搭配</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-number">42</text>
+          <text class="stat-label">使用天数</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主内容区 -->
+  <view class="content">
+    <!-- 个人信息卡片 -->
+    <view class="info-card">
+      <view class="card-header">
+        <text class="card-title">👤 个人信息</text>
+      </view>
+
+      <view class="info-item" bindtap="editCity">
+        <view class="info-left">
+          <view class="info-icon" style="background-color: #E6F3FF;">📍</view>
+          <view class="info-content">
+            <text class="info-label">所在城市</text>
+            <text class="info-value">{{city}}</text>
+          </view>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+
+      <view class="info-item" bindtap="editGender">
+        <view class="info-left">
+          <view class="info-icon" style="background-color: #E3F2FD;">👨</view>
+          <view class="info-content">
+            <text class="info-label">性别</text>
+            <text class="info-value">{{gender}}</text>
+          </view>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+
+      <view class="info-item last" bindtap="editDescription">
+        <view class="info-left">
+          <view class="info-icon" style="background-color: #E8F5E9;">✏️</view>
+          <view class="info-content">
+            <text class="info-label">个人描述</text>
+            <text class="info-value">{{description}}</text>
+          </view>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 功能菜单 -->
+    <view class="menu-card">
+      <view class="card-header">
+        <text class="card-title">📋 功能菜单</text>
+      </view>
+
+      <view class="menu-list">
+        <view class="menu-item" bindtap="goToFavorites">
+          <view class="menu-left">
+            <view class="menu-icon" style="background-color: #FCE4EC;">❤️</view>
+            <text class="menu-text">我的收藏</text>
+          </view>
+          <view class="menu-right">
+            <text class="menu-count">15 个搭配</text>
+            <text class="arrow">›</text>
+          </view>
+        </view>
+
+        <view class="menu-item" bindtap="goToHistory">
+          <view class="menu-left">
+            <view class="menu-icon" style="background-color: #FFF9C4;">🕐</view>
+            <text class="menu-text">穿搭历史</text>
+          </view>
+          <view class="menu-right">
+            <text class="menu-count">28 条记录</text>
+            <text class="arrow">›</text>
+          </view>
+        </view>
+
+        <view class="menu-item" bindtap="goToStylePreference">
+          <view class="menu-left">
+            <view class="menu-icon" style="background-color: #E8EAF6;">🎨</view>
+            <text class="menu-text">风格偏好</text>
+          </view>
+          <text class="arrow">›</text>
+        </view>
+
+        <view class="menu-item last" bindtap="goToReminder">
+          <view class="menu-left">
+            <view class="menu-icon" style="background-color: #FFE0B2;">🔔</view>
+            <text class="menu-text">提醒设置</text>
+          </view>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 其他设置 -->
+    <view class="other-card">
+      <view class="card-header">
+        <text class="card-title">⚙️ 其他设置</text>
+      </view>
+
+      <view class="other-list">
+        <view class="other-item" bindtap="showPrivacy">
+          <text class="other-icon">🛡️</text>
+          <text class="other-text">隐私政策</text>
+          <text class="arrow">›</text>
+        </view>
+        <view class="other-item" bindtap="showAbout">
+          <text class="other-icon">ℹ️</text>
+          <text class="other-text">关于我们</text>
+          <text class="arrow">›</text>
+        </view>
+        <view class="other-item last" bindtap="showFeedback">
+          <text class="other-icon">💬</text>
+          <text class="other-text">意见反馈</text>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 版本信息 -->
+    <view class="version-info">
+      <text class="version-text">天气 OOTD v1.0.0</text>
+      <text class="version-desc">让每一天都穿得精彩</text>
+    </view>
+  </view>
+</view>
+

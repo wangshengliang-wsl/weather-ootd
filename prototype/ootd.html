@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOTD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(to bottom, #f0f7ff 0%, #ffffff 100%);
+        }
+
+        .weather-card {
+            background: linear-gradient(135deg, #87CEEB 0%, #5B9BD5 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .style-chip {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .style-chip:hover {
+            transform: scale(1.05);
+        }
+
+        .style-chip.selected {
+            background: linear-gradient(135deg, #87CEEB 0%, #5B9BD5 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .weather-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+
+<body class="pb-20">
+    <!-- 状态栏 -->
+    <div class="bg-white px-4 pt-12 pb-2">
+        <div class="flex justify-between items-center text-xs text-gray-600">
+            <span>9:41</span>
+            <span><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-full"></i></span>
+        </div>
+    </div>
+
+    <!-- 头部 -->
+    <div class="bg-white px-6 pt-4 pb-6">
+        <div class="flex items-center justify-between mb-2">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800">早上好 <i class="fas fa-hand-sparkles text-yellow-500"></i>
+                </h1>
+                <p class="text-gray-500 text-sm mt-1">Thu, 31 Oct</p>
+            </div>
+            <button class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
+                <i class="fas fa-bars text-gray-600"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="px-6 space-y-5 pb-6">
+        <!-- 今日天气卡片 -->
+        <div class="weather-card card-hover rounded-3xl p-6 text-white shadow-2xl">
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <p class="text-white text-opacity-90 text-sm mb-1">北京</p>
+                    <h2 class="text-6xl font-bold mb-2">25°C</h2>
+                    <p class="text-white text-opacity-90 text-lg">大部分晴朗</p>
+                </div>
+                <div class="weather-icon text-6xl">
+                    <i class="fas fa-sun"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 bg-white bg-opacity-20 rounded-2xl p-4 backdrop-blur-sm">
+                <div class="text-center">
+                    <i class="fas fa-droplet text-xl mb-2 opacity-90"></i>
+                    <p class="text-xs opacity-80 mb-1">降水量</p>
+                    <p class="font-bold text-lg">4mm</p>
+                </div>
+                <div class="text-center border-x border-white border-opacity-30">
+                    <i class="fas fa-water text-xl mb-2 opacity-90"></i>
+                    <p class="text-xs opacity-80 mb-1">湿度</p>
+                    <p class="font-bold text-lg">61%</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-sun text-xl mb-2 opacity-90"></i>
+                    <p class="text-xs opacity-80 mb-1">紫外线</p>
+                    <p class="font-bold text-lg">7 高</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 近7日天气卡片 -->
+        <div class="bg-white card-hover rounded-3xl p-6 shadow-xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-gray-800">未来7天</h3>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+            </div>
+
+            <div class="space-y-3">
+                <div class="flex items-center justify-between py-3 border-b border-gray-100">
+                    <div class="flex items-center gap-4 flex-1">
+                        <i class="fas fa-cloud-sun text-3xl text-yellow-500"></i>
+                        <div>
+                            <p class="font-semibold text-gray-800">22°</p>
+                            <p class="text-xs text-gray-500">Friday, 1 Nov</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm text-gray-600">多云</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between py-3 border-b border-gray-100">
+                    <div class="flex items-center gap-4 flex-1">
+                        <i class="fas fa-cloud-rain text-3xl text-blue-500"></i>
+                        <div>
+                            <p class="font-semibold text-gray-800">19°</p>
+                            <p class="text-xs text-gray-500">Sunday, 3 Nov</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm text-gray-600">小雨</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between py-3 border-b border-gray-100">
+                    <div class="flex items-center gap-4 flex-1">
+                        <i class="fas fa-cloud-sun text-3xl text-orange-500"></i>
+                        <div>
+                            <p class="font-semibold text-gray-800">25°</p>
+                            <p class="text-xs text-gray-500">Saturday, 2 Nov</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm text-gray-600">晴转多云</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between py-3">
+                    <div class="flex items-center gap-4 flex-1">
+                        <i class="fas fa-cloud-showers-heavy text-3xl text-blue-600"></i>
+                        <div>
+                            <p class="font-semibold text-gray-800">20°</p>
+                            <p class="text-xs text-gray-500">Monday, 4 Nov</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm text-gray-600">中雨</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 今日穿搭风格卡片 -->
+        <div class="bg-white card-hover rounded-3xl p-6 shadow-xl">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                    <i class="fas fa-tshirt" style="color: #5B9BD5;"></i>
+                    今日穿搭风格
+                </h3>
+            </div>
+
+            <p class="text-gray-500 text-sm mb-4">根据今日天气，选择您的穿搭风格</p>
+
+            <!-- 风格选择 -->
+            <div class="flex flex-wrap gap-2 mb-6">
+                <div
+                    class="style-chip selected px-4 py-2 bg-gray-100 rounded-full text-sm font-medium border-2 border-gray-200">
+                    运动休闲风
+                </div>
+                <div
+                    class="style-chip px-4 py-2 bg-gray-100 rounded-full text-sm font-medium text-gray-600 border-2 border-gray-200">
+                    商务精英风
+                </div>
+                <div
+                    class="style-chip px-4 py-2 bg-gray-100 rounded-full text-sm font-medium text-gray-600 border-2 border-gray-200">
+                    日系潮流风
+                </div>
+                <div
+                    class="style-chip px-4 py-2 bg-gray-100 rounded-full text-sm font-medium text-gray-600 border-2 border-gray-200">
+                    韩系简约风
+                </div>
+                <div
+                    class="style-chip px-4 py-2 bg-gray-100 rounded-full text-sm font-medium text-gray-600 border-2 border-gray-200">
+                    学院风
+                </div>
+                <div
+                    class="style-chip px-4 py-2 bg-gray-100 rounded-full text-sm font-medium text-gray-600 border-2 border-gray-200">
+                    街头嘻哈风
+                </div>
+                <div
+                    class="style-chip px-4 py-2 bg-gray-100 rounded-full text-sm font-medium text-gray-600 border-2 border-gray-200">
+                    户外机能风
+                </div>
+                <div
+                    class="style-chip px-4 py-2 bg-gray-100 rounded-full text-sm font-medium text-gray-600 border-2 border-gray-200">
+                    复古文艺风
+                </div>
+                <div
+                    class="style-chip px-4 py-2 bg-gray-100 rounded-full text-sm font-medium text-gray-600 border-2 border-gray-200">
+                    极简主义风
+                </div>
+                <div
+                    class="style-chip px-4 py-2 bg-gray-100 rounded-full text-sm font-medium text-gray-600 border-2 border-gray-200">
+                    工装风
+                </div>
+            </div>
+
+            <!-- 生成按钮 -->
+            <button
+                class="w-full text-white font-bold py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2"
+                style="background: linear-gradient(135deg, #87CEEB 0%, #5B9BD5 100%);">
+                <i class="fas fa-sparkles"></i>
+                <span>生成今日 OOTD</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-6 pt-3 pb-6 shadow-lg">
+        <div class="flex justify-around items-center">
+            <button class="flex flex-col items-center gap-1" style="color: #5B9BD5;">
+                <i class="fas fa-tshirt text-2xl"></i>
+                <span class="text-xs font-medium">OOTD</span>
+            </button>
+            <button class="flex flex-col items-center gap-1 text-gray-400"
+                onclick="window.location.href='profile.html'">
+                <i class="fas fa-user text-2xl"></i>
+                <span class="text-xs font-medium">我的</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 风格选择交互
+        document.querySelectorAll('.style-chip').forEach(chip => {
+            chip.addEventListener('click', function () {
+                document.querySelectorAll('.style-chip').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>天气 OOTD 小程序 - 原型设计总览</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #87CEEB 0%, #5B9BD5 100%);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .phone-frame {
+      width: 430px;
+      height: 932px;
+      background: #000;
+      border-radius: 50px;
+      padding: 12px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .phone-frame::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 30px;
+      background: #000;
+      border-radius: 0 0 20px 20px;
+      z-index: 10;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      border-radius: 40px;
+      overflow: hidden;
+    }
+
+    .prototype-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+      gap: 3rem;
+      max-width: 1800px;
+      margin: 0 auto;
+    }
+
+    .prototype-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .prototype-label {
+      color: white;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    iframe {
+      border: none;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="text-center mb-8">
+    <h1 class="text-4xl font-bold text-white mb-4">天气 OOTD 小程序 - 原型设计</h1>
+    <p class="text-white text-lg opacity-90">所有界面原型预览</p>
+  </div>
+
+  <div class="prototype-grid">
+    <!-- 首次引导页 -->
+    <div class="prototype-item">
+      <div class="prototype-label">
+        <i class="fas fa-hand-pointer mr-2"></i>首次引导页
+      </div>
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <iframe src="onboarding.html"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- OOTD 主页 -->
+    <div class="prototype-item">
+      <div class="prototype-label">
+        <i class="fas fa-tshirt mr-2"></i>OOTD 主页
+      </div>
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <iframe src="ootd.html"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- OOTD 结果页 -->
+    <div class="prototype-item">
+      <div class="prototype-label">
+        <i class="fas fa-sparkles mr-2"></i>AI 穿搭建议
+      </div>
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <iframe src="ootd-result.html"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- 我的页面 -->
+    <div class="prototype-item">
+      <div class="prototype-label">
+        <i class="fas fa-user mr-2"></i>我的页面
+      </div>
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <iframe src="profile.html"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
